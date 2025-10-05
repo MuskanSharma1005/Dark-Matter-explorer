@@ -52,7 +52,7 @@ from torch.utils.data import Subset, DataLoader
 # -----------------------------
 # Step 1: Assign dummy labels to all galaxies (range [-0.1, 0.1])
 # -----------------------------
-print("⚠️ No labels found. Generating random labels for all galaxies for demo purposes.")
+print(" No labels found. Generating random labels for all galaxies for demo purposes.")
 dummy_labels = {}
 for g in dataset.galaxy_files:
     dummy_labels[g] = (np.random.uniform(-0.1, 0.1), np.random.uniform(-0.1, 0.1))
@@ -73,8 +73,8 @@ val_idx   = all_idx[n_train:]
 train_loader = DataLoader(Subset(dataset, train_idx), batch_size=BATCH_SIZE, shuffle=True, num_workers=2, pin_memory=True)
 val_loader   = DataLoader(Subset(dataset, val_idx),   batch_size=BATCH_SIZE, shuffle=False, num_workers=2, pin_memory=True)
 
-print(f"📊 Training samples: {len(train_idx)} | Validation samples: {len(val_idx)}")
-print(f"🟢 Stars (PSF images) available: {len(star_files)}")
+print(f" Training samples: {len(train_idx)} | Validation samples: {len(val_idx)}")
+print(f" Stars (PSF images) available: {len(star_files)}")
 
 # =============================================================
 # Dark Matter Mass Map Reconstruction
@@ -146,7 +146,7 @@ if DEVICE.type=="cuda": torch.cuda.manual_seed_all(SEED)
 # --- Unzip helper ---
 def unzip_if_needed(zip_path, target_dir):
     if not os.path.exists(zip_path):
-        print(f"⚠️ {zip_path} not found. Upload it first.")
+        print(f" {zip_path} not found. Upload it first.")
         return
     print(f"📦 Extracting {zip_path} → {target_dir}")
     with zipfile.ZipFile(zip_path, 'r') as z:
@@ -183,7 +183,7 @@ gal_files = sorted([p for p in glob.glob(f"{gal_dir}/**/*", recursive=True)
 star_files = sorted([p for p in glob.glob(f"{star_dir}/**/*", recursive=True)
                      if os.path.isfile(p) and p.lower().endswith(IMG_EXTENSIONS)])
 
-print(f"✅ Found {len(gal_files)} galaxy files and {len(star_files)} star files.")
+print(f" Found {len(gal_files)} galaxy files and {len(star_files)} star files.")
 
 # --- Dataset with augmentation ---
 class GalaxyPSFDataset(Dataset):
@@ -238,7 +238,7 @@ dataset = GalaxyPSFDataset(gal_files, star_files, img_size=IMG_SIZE)
 
 # --- Generate dummy labels if none ---
 if len(dataset.labels)==0:
-    print("⚠️ No labels found. Generating random labels for demo purposes.")
+    print(" No labels found. Generating random labels for demo purposes.")
     dataset.labels = {g:(np.random.uniform(-0.1,0.1),np.random.uniform(-0.1,0.1)) for g in dataset.galaxy_files}
 
 # --- Train/validation split ---
@@ -250,7 +250,7 @@ train_idx,val_idx=all_idx[:n_train],all_idx[n_train:]
 train_loader = DataLoader(Subset(dataset,train_idx),batch_size=BATCH_SIZE,shuffle=True,num_workers=2,pin_memory=True)
 val_loader   = DataLoader(Subset(dataset,val_idx),batch_size=BATCH_SIZE,shuffle=False,num_workers=2,pin_memory=True)
 
-print(f"📊 Training: {len(train_idx)}, Validation: {len(val_idx)}, PSFs: {len(star_files)}")
+print(f" Training: {len(train_idx)}, Validation: {len(val_idx)}, PSFs: {len(star_files)}")
 
 # --- CNN Model ---
 class ShapeNet(nn.Module):
@@ -321,7 +321,7 @@ for epoch in range(1,NUM_EPOCHS+1):
         best_rmse=rmse
         ckpt=os.path.join(SAVE_DIR,f"best_epoch{epoch}_rmse{rmse:.4e}.pt")
         torch.save(model.state_dict(),ckpt)
-        print("💾 Saved",ckpt)
+        print(" Saved",ckpt)
 
 # --- Visualize some validation samples ---
 def show_examples(model, loader, n=6):
@@ -344,4 +344,4 @@ def show_examples(model, loader, n=6):
     plt.show()
 
 show_examples(model,val_loader,n=6)
-print("✅ Training complete. Checkpoints saved in:", SAVE_DIR)
+print(" Training complete. Checkpoints saved in:", SAVE_DIR)
