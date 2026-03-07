@@ -140,11 +140,7 @@ Large-scale sky survey data processing
 Future Improvements
 Potential improvements include:
 Using real cosmology datasets (e.g., Euclid, LSST, DES)
-
 Transformer-based models
-
 Improved PSF modeling
-
 Physical lensing inversion methods (Kaiser-Squires reconstruction)
-
 Uncertainty estimation
